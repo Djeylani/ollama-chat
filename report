@@ -1,0 +1,157 @@
+
+> tsc -p ./
+
+src/chatProvider.ts:333:34 - error TS1005: ';' expected.
+
+333                         `<option value="${m}">${m}</option>`
+                                     ~~~~~
+
+src/chatProvider.ts:333:48 - error TS1005: ';' expected.
+
+333                         `<option value="${m}">${m}</option>`
+                                                   ~
+
+src/chatProvider.ts:333:52 - error TS1110: Type expected.
+
+333                         `<option value="${m}">${m}</option>`
+                                                       ~
+
+src/chatProvider.ts:334:21 - error TS1128: Declaration or statement expected.
+
+334                     ).join('');
+                        ~
+
+src/chatProvider.ts:334:22 - error TS1128: Declaration or statement expected.
+
+334                     ).join('');
+                         ~
+
+src/chatProvider.ts:336:17 - error TS1128: Declaration or statement expected.
+
+336                 case 'userMessage':
+                    ~~~~
+
+src/chatProvider.ts:336:35 - error TS1005: ';' expected.
+
+336                 case 'userMessage':
+                                      ~
+
+src/chatProvider.ts:339:17 - error TS1128: Declaration or statement expected.
+
+339                 case 'startAssistant':
+                    ~~~~
+
+src/chatProvider.ts:339:38 - error TS1005: ';' expected.
+
+339                 case 'startAssistant':
+                                         ~
+
+src/chatProvider.ts:342:17 - error TS1128: Declaration or statement expected.
+
+342                 case 'assistantChunk':
+                    ~~~~
+
+src/chatProvider.ts:342:38 - error TS1005: ';' expected.
+
+342                 case 'assistantChunk':
+                                         ~
+
+src/chatProvider.ts:348:17 - error TS1128: Declaration or statement expected.
+
+348                 case 'toolCall':
+                    ~~~~
+
+src/chatProvider.ts:348:32 - error TS1005: ';' expected.
+
+348                 case 'toolCall':
+                                   ~
+
+src/chatProvider.ts:355:17 - error TS1128: Declaration or statement expected.
+
+355                 case 'toolResult':
+                    ~~~~
+
+src/chatProvider.ts:355:34 - error TS1005: ';' expected.
+
+355                 case 'toolResult':
+                                     ~
+
+src/chatProvider.ts:362:17 - error TS1128: Declaration or statement expected.
+
+362                 case 'endAssistant':
+                    ~~~~
+
+src/chatProvider.ts:362:36 - error TS1005: ';' expected.
+
+362                 case 'endAssistant':
+                                       ~
+
+src/chatProvider.ts:368:17 - error TS1128: Declaration or statement expected.
+
+368                 case 'error':
+                    ~~~~
+
+src/chatProvider.ts:368:29 - error TS1005: ';' expected.
+
+368                 case 'error':
+                                ~
+
+src/chatProvider.ts:372:10 - error TS1128: Declaration or statement expected.
+
+372         });
+             ~
+
+src/chatProvider.ts:373:6 - error TS1110: Type expected.
+
+373     </script>
+         ~
+
+src/chatProvider.ts:374:2 - error TS1161: Unterminated regular expression literal.
+
+374 </body>
+     ~~~~~~
+
+src/chatProvider.ts:375:2 - error TS1161: Unterminated regular expression literal.
+
+375 </html>`;
+     ~~~~~~~
+
+src/chatProvider.ts:376:5 - error TS1128: Declaration or statement expected.
+
+376     }
+        ~
+
+src/chatProvider.ts:377:1 - error TS1128: Declaration or statement expected.
+
+377 }
+    ~
+
+
+Found 25 errors in the same file, starting at: src/chatProvider.ts:333
+
+PS C:\Users\tella\OneDrive\Documentos\Workspace\github-chat> npm run compile
+
+> ollama-chat@1.0.0 compile
+> tsc -p ./
+
+src/chatProvider.ts:55:17 - error TS2322: Type '"system"' is not assignable to type '"user" | "assistant" | "tool"'.
+
+55                 role: 'system',
+                   ~~~~
+
+  src/chatProvider.ts:6:5
+    6     role: 'user' | 'assistant' | 'tool';
+          ~~~~
+    The expected type comes from property 'role' which is declared here on type 'Message'
+
+src/chatProvider.ts:87:62 - error TS2345: Argument of type 'Message[]' is not assignable to parameter of type 'Message[]'.
+  Type 'Message' is not assignable to type 'Message'. Two different types with this name exist, but they are unrelated.
+    Types of property 'role' are incompatible.
+      Type '"user" | "assistant" | "tool"' is not assignable to type '"user" | "assistant" | "system"'.
+        Type '"tool"' is not assignable to type '"user" | "assistant" | "system"'.
+
+87             for await (const chunk of this.ollama.streamChat(this.messages, tools)) {
+                                                                ~~~~~~~~~~~~~
+
+
+Found 2 errors in the same file, starting at: src/chatProvider.ts:55

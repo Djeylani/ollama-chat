@@ -1,0 +1,11 @@
+model: ollama/qwen2.5-coder:7b
+edit-format: architect
+yes-always: true
+no-git: true
+
+# ELITE SUPERVISOR MANDATES
+# 1. NEVER delete or simplify existing TypeScript/JavaScript logic.
+# 2. ONLY modify CSS and HTML structure as requested.
+# 3. DO NOT create "placeholder" files like webview.html.
+# 4. IF you remove the 'handleToolExecution' or 'generateResponse' logic, you have failed.
+# 5. Maintain the existing message-handling switching in the <script> tag.

@@ -1,0 +1,103 @@
+{
+  "name": "ollama-chat",
+  "displayName": "Ollama Chat",
+  "description": "Local AI chat interface powered by Ollama",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/local/ollama-chat"
+  },
+  "license": "MIT",
+  "version": "1.0.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "files": [
+    "out",
+    "media",
+    ".agent-instructions",
+    "LICENSE",
+    "README.md"
+  ],
+  "activationEvents": [
+    "onView:ollama.chatView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ollama-chat-sidebar",
+          "title": "Ollama Chat",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "ollama-chat-sidebar": [
+        {
+          "type": "webview",
+          "id": "ollama.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ollama.openChat",
+        "title": "Ollama: Open Chat",
+        "icon": "$(comment-discussion)"
+      }
+    ],
+    "configuration": {
+      "title": "Ollama Chat",
+      "properties": {
+        "ollama.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API URL"
+        },
+        "ollama.model": {
+          "type": "string",
+          "default": "llama3.1:8b",
+          "description": "Default model to use"
+        },
+        "ollama.systemInstruction": {
+          "type": "string",
+          "default": "",
+          "description": "Custom system instruction for the AI assistant. If empty, a default instruction is used. Use {rootPath} as a placeholder for the workspace root."
+        },
+        "ollama.temperature": {
+          "type": "number",
+          "default": 0.0,
+          "description": "Temperature for the LLM. Lower values make the output more deterministic and grounded."
+        },
+        "ollama.top_p": {
+          "type": "number",
+          "default": 1.0,
+          "description": "Top-p for the LLM. Limits the cumulative probability of sampled tokens."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.2",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "diff": "^8.0.3",
+    "markdown-it": "^14.1.1",
+    "prismjs": "^1.30.0"
+  }
+}
